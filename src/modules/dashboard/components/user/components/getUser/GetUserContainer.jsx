@@ -11,9 +11,9 @@ export const GetUserContainer = () => {
     const { beneficiaries, loading, error } = useSelector(state => state.beneficiary)
     const { box } = useSelector(state => state.payment)
     const { role } = useSelector(state => state.auth)
-    const [ searchParams ] = useSearchParams()
+    const [searchParams] = useSearchParams()
     const search = searchParams.get('search')
- 
+
     const [identification, setIdentification] = useState('')
 
     const dispatch = useDispatch()
@@ -34,6 +34,10 @@ export const GetUserContainer = () => {
         navigate('/dash/box/new-payment')
     }
 
+    const handleCopy = (text) => {
+        navigator.clipboard.writeText(text)
+    }
+
     useEffect(() => {
         if (!box && !search) {
             navigate('/dash/box/list')
@@ -51,6 +55,7 @@ export const GetUserContainer = () => {
             gotToAddNew={gotToAddNew}
             selectBeneficiary={selectBeneficiary}
             isAdmin={role === 'admin'}
+            handleCopy={handleCopy}
         />
     )
 }

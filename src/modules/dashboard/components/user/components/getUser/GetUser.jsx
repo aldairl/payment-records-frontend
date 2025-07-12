@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types'
-import { Avatar, Box, Button, Card, CardContent, CardHeader, Divider, Typography, useMediaQuery } from "@mui/material"
-import { red } from '@mui/material/colors'
+import { Avatar, Box, Button, Card, CardContent, CardHeader, Divider, IconButton, Typography, useMediaQuery } from "@mui/material"
+import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import { SearchField } from "../../../../../../components/SearchField"
 import { Loading } from '../../../../../../components/Loading'
 import { getLocalDate, numberFormatMiles } from '../../../../../../utils/dateUtils'
-export const GetUser = ({ onSearch, beneficiaries, identification, loading, error, gotToAddNew, selectBeneficiary, isAdmin }) => {
+import { getAvatarColor } from '../../../../../../utils/getAvatarColors'
+export const GetUser = ({ onSearch, beneficiaries, identification, loading, error, gotToAddNew, selectBeneficiary, isAdmin, handleCopy }) => {
 
     const isNonMobile = useMediaQuery("(min-width:600px)")
 
@@ -33,7 +34,6 @@ export const GetUser = ({ onSearch, beneficiaries, identification, loading, erro
 
                     {beneficiaries.map((beneficiary, index) => (
                         <Card
-                            onClick={() => isAdmin ? selectBeneficiary(beneficiary) : ''}
                             key={index}
                             sx={{
                                 maxWidth: 345,
@@ -44,7 +44,7 @@ export const GetUser = ({ onSearch, beneficiaries, identification, loading, erro
                                 avatar={
                                     <Avatar
                                         aria-label="recipe"
-                                        sx={{ bgcolor: red[500] }}
+                                        sx={{ bgcolor: getAvatarColor(beneficiary.name[0]) }}
                                     >
                                         {beneficiary.name[0]}
                                     </Avatar>
@@ -54,10 +54,15 @@ export const GetUser = ({ onSearch, beneficiaries, identification, loading, erro
                                 action={
                                     <Typography color={beneficiary.payments?.type === 'income' ? 'success' : 'textDisabled'} gutterBottom sx={{ fontSize: 14, textAlign: 'end' }}>
                                         {beneficiary.payments?.type === 'income' ? 'Ingreso' : 'Gasto'}
+                                        <IconButton onClick={() => handleCopy(beneficiary.identification)}>
+                                            <ContentCopyIcon />
+                                        </IconButton>
                                     </Typography>
                                 }
                             />
-                            <CardContent>
+                            <CardContent
+                                onClick={() => isAdmin ? selectBeneficiary(beneficiary) : ''}
+                            >
                                 <Typography color='success' >
                                     {beneficiary.temple}
                                 </Typography>
@@ -78,7 +83,7 @@ export const GetUser = ({ onSearch, beneficiaries, identification, loading, erro
                                     </Typography>
                                 </>
                                 <ul>
-                                    {beneficiary.concepts.map(({ details, month }, index) =>
+                                    {beneficiary?.concepts?.map(({ details, month }, index) =>
                                         <li key={index} >
                                             {details.name} {month}
                                             <Typography color={beneficiary.payments?.type === 'expense' ? 'error' : ''} component={'span'} marginLeft={1} >

@@ -82,3 +82,27 @@ export const addBeneficiary = ({ name, lastname, identification, birthdate, temp
         }
     }
 }
+
+export const getAllBeneficiaries = () => {
+    return async (dispatch) => {
+        dispatch(setLoading(true))
+        
+        const url = `${VITE_API_URL}/beneficiaries/`
+        
+        try {
+            const { body, success } = await fetchData(url)
+            
+            if(!success){
+                return dispatch(setError(body.error))
+            }
+            
+            dispatch(setBeneficiaries(body))
+
+        } catch (error) {
+            console.log(error)
+            dispatch(setError(error.message || String(error)))
+        } finally {
+            dispatch(setLoading(false))
+        }
+    }
+}

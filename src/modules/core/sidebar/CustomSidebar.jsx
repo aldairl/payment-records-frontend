@@ -62,19 +62,19 @@ export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemSty
               label="Cajas"
               icon={<BarChartIcon />}
             >
-              <MenuItem component={ <Link to='/dash/box/list' /> } > lista de cajas</MenuItem>
-              <MenuItem component={ <Link to='/dash/box/create' /> } > Crear caja</MenuItem>
+              <MenuItem component={<Link to='/dash/box/list' />} > lista de cajas</MenuItem>
+              <MenuItem component={<Link to='/dash/box/create' />} > Crear caja</MenuItem>
               <MenuItem> Bar charts</MenuItem>
             </SubMenu>
 
             <SubMenu label="Conceptos" icon={<PublicIcon />}>
-              <MenuItem component={ <Link to='/dash/concepts/create' /> }> crear concepto</MenuItem>
-              <MenuItem component={ <Link to='/dash/concepts/list' /> }> lista de conceptos</MenuItem>
+              <MenuItem component={<Link to='/dash/concepts/create' />}> crear concepto</MenuItem>
+              <MenuItem component={<Link to='/dash/concepts/list' />}> lista de conceptos</MenuItem>
             </SubMenu>
 
             <SubMenu label="Beneficiarios" icon={<DiamondIcon />}>
-              <MenuItem component={ <Link to={{ pathname: '/dash/user/get-user', search:'?search=true' }} /> }>Consultar pagos</MenuItem>
-              <MenuItem> Layout </MenuItem>
+              <MenuItem component={<Link to={{ pathname: '/dash/user/get-user', search: '?search=true' }} />}>Consultar pagos</MenuItem>
+              <MenuItem component={<Link to={{ pathname: '/dash/user/list' }} />}>Lista </MenuItem>
               <SubMenu label="Forms">
                 <MenuItem> Input</MenuItem>
                 <MenuItem> Select</MenuItem>
@@ -95,7 +95,7 @@ export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemSty
               <MenuItem> Dark</MenuItem>
               <MenuItem> Light</MenuItem>
             </SubMenu>
-            
+
           </Menu>
 
           <div style={{ padding: '0 24px', marginBottom: '8px', marginTop: '32px' }}>
