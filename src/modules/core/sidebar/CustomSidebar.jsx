@@ -11,7 +11,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
 import LogoutIcon from '@mui/icons-material/Logout'
 import { Link } from 'react-router-dom'
 
-export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemStyles, setToggled, setBroken, setCollapsed, handlerLogout }) => {
+export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemStyles, setToggled, setBroken, setCollapsed, handlerLogout, role }) => {
   return (
     <Sidebar
       collapsed={collapsed}
@@ -74,7 +74,8 @@ export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemSty
 
             <SubMenu label="Beneficiarios" icon={<DiamondIcon />}>
               <MenuItem component={<Link to={{ pathname: '/dash/user/get-user', search: '?search=true' }} />}>Consultar pagos</MenuItem>
-              <MenuItem component={<Link to={{ pathname: '/dash/user/list' }} />}>Lista </MenuItem>
+              { role === 'admin' && <MenuItem component={<Link to={{ pathname: '/dash/user/list' }} />}>Lista </MenuItem>}
+              
               <SubMenu label="Forms">
                 <MenuItem> Input</MenuItem>
                 <MenuItem> Select</MenuItem>

@@ -3,7 +3,7 @@ import { menuClasses } from 'react-pro-sidebar'
 import { CustomSidebar } from "./CustomSidebar"
 import { hexToRgba, themes } from './themeSidebar'
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { logout } from '../../auth/store/authSlice'
 import { useNavigate } from 'react-router-dom'
 import { cleanBox } from '../../dashboard/components/boxes/store/boxSlice'
@@ -14,6 +14,7 @@ import { cleanDash } from '../../dashboard/store/dashSlice'
 export const CustomSidebarContainer = ({ theme, setBroken, hasImage, toggled, setToggled }) => {
 
     const [collapsed, setCollapsed] = useState(false)
+    const { role } = useSelector(state => state.auth)
     const dispatch = useDispatch()
     const navigate = useNavigate()
     
@@ -71,6 +72,7 @@ export const CustomSidebarContainer = ({ theme, setBroken, hasImage, toggled, se
             setToggled={setToggled}
             setBroken={setBroken}
             handlerLogout={handlerLogout}
+            role={role}
         />
     )
 }
