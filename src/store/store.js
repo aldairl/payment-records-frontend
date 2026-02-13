@@ -9,6 +9,8 @@ import {
 } from "redux-persist"
 import { beneficiarySlice } from "../modules/dashboard/components/user/storage/beneficiarySlice";
 
+import { reportSlice } from "../modules/dashboard/components/reports/store/reportSlice";
+
 const persistAuthConfig = { key: "root", storage, }
 const persistedAuthReducer = persistReducer(persistAuthConfig, authSlice.reducer)
 
@@ -18,7 +20,8 @@ export const store = configureStore({
         dash: dashSlice.reducer,
         payment: paymentSlice.reducer,
         box: boxSlice.reducer,
-        beneficiary: beneficiarySlice.reducer
+        beneficiary: beneficiarySlice.reducer,
+        report: reportSlice.reducer
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
