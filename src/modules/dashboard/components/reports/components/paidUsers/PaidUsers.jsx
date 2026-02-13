@@ -34,8 +34,14 @@ export const PaidUsers = ({
         <Box p={3}>
             <Typography variant="h4" mb={3}>Reporte de Usuarios Pagos</Typography>
 
-            <Box display="flex" gap={2} mb={4} alignItems="center">
-                <FormControl sx={{ minWidth: 120 }}>
+            <Box
+                display="flex"
+                flexDirection={{ xs: 'column', sm: 'row' }}
+                gap={2}
+                mb={4}
+                alignItems={{ xs: 'stretch', sm: 'center' }}
+            >
+                <FormControl sx={{ minWidth: { xs: '100%', sm: 120 } }}>
                     <InputLabel id="year-label">Año</InputLabel>
                     <Select
                         labelId="year-label"
@@ -50,7 +56,7 @@ export const PaidUsers = ({
                     </Select>
                 </FormControl>
 
-                <FormControl sx={{ minWidth: 150 }}>
+                <FormControl sx={{ minWidth: { xs: '100%', sm: 150 } }}>
                     <InputLabel id="month-label">Mes</InputLabel>
                     <Select
                         labelId="month-label"
@@ -70,6 +76,7 @@ export const PaidUsers = ({
                     startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <SearchIcon />}
                     onClick={handleSearch}
                     disabled={loading}
+                    fullWidth={{ xs: true, sm: false }}
                 >
                     Consultar
                 </Button>
@@ -80,8 +87,8 @@ export const PaidUsers = ({
             )}
 
             {loading || paidUsers.length > 0 && (
-                <TableContainer component={Paper}>
-                    <Table sx={{ minWidth: 650 }} aria-label="paid users table">
+                <TableContainer component={Paper} sx={{ width: '100%', overflowX: 'auto' }}>
+                    <Table sx={{ minWidth: { xs: 500, sm: 650 } }} aria-label="paid users table">
                         <TableHead>
                             <TableRow>
                                 <TableCell>Nombre</TableCell>
