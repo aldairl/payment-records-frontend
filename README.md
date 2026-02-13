@@ -28,5 +28,6 @@ npm run build
 
 1. config env vars
 2. create a build
-3. firebase login (if not legged before)
-4. firebase deploy
+3. firebase init
+4. firebase login (if not legged before)
+5. firebase deploy
