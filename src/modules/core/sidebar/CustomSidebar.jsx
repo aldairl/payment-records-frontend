@@ -74,8 +74,8 @@ export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemSty
 
             <SubMenu label="Beneficiarios" icon={<DiamondIcon />}>
               <MenuItem component={<Link to={{ pathname: '/dash/user/get-user', search: '?search=true' }} />}>Consultar pagos</MenuItem>
-              { role === 'admin' && <MenuItem component={<Link to={{ pathname: '/dash/user/list' }} />}>Lista </MenuItem>}
-              
+              {role === 'admin' && <MenuItem component={<Link to={{ pathname: '/dash/user/list' }} />}>Lista </MenuItem>}
+
               <SubMenu label="Forms">
                 <MenuItem> Input</MenuItem>
                 <MenuItem> Select</MenuItem>
@@ -87,7 +87,7 @@ export const CustomSidebar = ({ collapsed, toggled, hasImage, theme, menuItemSty
             </SubMenu>
 
             <SubMenu label="Informes" icon={<ShoppingCartIcon />}>
-              <MenuItem component={<Link to='/' />} > Product</MenuItem>
+              <MenuItem component={<Link to='/dash/reports/paid-users' />} > Usuarios pagos</MenuItem>
               <MenuItem> Orders</MenuItem>
               <MenuItem> Credit card</MenuItem>
             </SubMenu>
