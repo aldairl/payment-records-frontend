@@ -85,9 +85,7 @@ export const PaidUsers = ({
                         <TableHead>
                             <TableRow>
                                 <TableCell>Nombre</TableCell>
-                                <TableCell>Apellido</TableCell>
                                 <TableCell>Identificación</TableCell>
-                                <TableCell>Templo</TableCell>
                                 <TableCell>Celular</TableCell>
                             </TableRow>
                         </TableHead>
@@ -95,10 +93,8 @@ export const PaidUsers = ({
                             {paidUsers.length > 0 ? (
                                 paidUsers.map((user) => (
                                     <TableRow key={user._id}>
-                                        <TableCell>{user.name}</TableCell>
-                                        <TableCell>{user.lastname}</TableCell>
+                                        <TableCell>{user.name} {user.lastname}</TableCell>
                                         <TableCell>{user.identification}</TableCell>
-                                        <TableCell>{user.temple}</TableCell>
                                         <TableCell>{user.cellphone}</TableCell>
                                     </TableRow>
                                 ))

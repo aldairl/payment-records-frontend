@@ -15,18 +15,18 @@ export const PaidUsersContainer = () => {
 
     const years = Array.from({ length: 5 }, (_, i) => currentYear - i)
     const months = [
-        { value: 1, label: 'Enero' },
-        { value: 2, label: 'Febrero' },
-        { value: 3, label: 'Marzo' },
-        { value: 4, label: 'Abril' },
-        { value: 5, label: 'Mayo' },
-        { value: 6, label: 'Junio' },
-        { value: 7, label: 'Julio' },
-        { value: 8, label: 'Agosto' },
-        { value: 9, label: 'Septiembre' },
-        { value: 10, label: 'Octubre' },
-        { value: 11, label: 'Noviembre' },
-        { value: 12, label: 'Diciembre' },
+        { value: 'Enero', label: 'Enero' },
+        { value: 'Febrero', label: 'Febrero' },
+        { value: 'Marzo', label: 'Marzo' },
+        { value: 'Abril', label: 'Abril' },
+        { value: 'Mayo', label: 'Mayo' },
+        { value: 'Junio', label: 'Junio' },
+        { value: 'Julio', label: 'Julio' },
+        { value: 'Agosto', label: 'Agosto' },
+        { value: 'Septiembre', label: 'Septiembre' },
+        { value: 'Octubre', label: 'Octubre' },
+        { value: 'Noviembre', label: 'Noviembre' },
+        { value: 'Diciembre', label: 'Diciembre' },
     ]
 
     const handleYearChange = (event) => {
